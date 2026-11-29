@@ -72,7 +72,7 @@ body::before {
   will-change: transform;
 }
 @media (max-width: 768px) {
-  body: :before {
+  body::before {
     background-image: url('https://i.postimg.cc/WbHktP1p/IMG-20250503-181856.jpg')
   }
 }
@@ -413,6 +413,7 @@ p { font-size: 22px; max-width: 700px; margin: 0 auto 40px; line-height: 1.6; op
     </div>
   </div>
 
+<script src="arabic-text.js"></script>
 <script>
 // --- Sidebar Loading Logic ---
 fetch('sidebar.html')
@@ -526,7 +527,7 @@ function debouncedSearch() {
 
 async function performGlobalSearch() {
   const input = document.getElementById('globalSearchInput');
-  const query = input.value.trim().toLowerCase();
+  const query = normalizeArabic(input.value); // بلا تشكيل ولا تطويل
   const resultsContainer = document.getElementById('global-search-results');
 
   if (query.length < 2) {
@@ -560,7 +561,7 @@ async function performGlobalSearch() {
         const characterName = quoteDiv.parentElement.querySelector('h2')?.innerText || "شخصية غير معروفة";
 
         // 1. فحص تطابق الاسم (للقسم الخاص بالشخصيات)
-        if (characterName.toLowerCase().includes(query)) {
+        if (normalizeArabic(characterName).includes(query)) {
             // نستخدم مفتاح فريد يجمع اسم الصفحة واسم الشخصية لمنع التكرار
             const uniqueKey = `${page.name}-${characterName}`;
             if (!seenCharacters.has(uniqueKey)) {
@@ -579,15 +580,15 @@ async function performGlobalSearch() {
         }
 
         // 2. فحص تطابق الاقتباس (للقسم الخاص بالاقتباسات)
-        if (cleanQuote.toLowerCase().includes(query)) {
+        const match = findAllInText(cleanQuote, query)[0]; // يتجاهل التشكيل
+        if (match) {
             // منطق المقتطف السياقي
-            const index = cleanQuote.toLowerCase().indexOf(query);
-            const start = Math.max(0, index - 15);
-            const end = Math.min(cleanQuote.length, index + query.length + 15);
+            const start = Math.max(0, match.start - 15);
+            const end = Math.min(cleanQuote.length, match.end + 15);
             const targetText = cleanQuote.substring(start, end).trim();
             
             const quoteDeepLink = `${page.file}?q=${encodeURIComponent(targetText)}`;
-            const snippet = getSnippet(cleanQuote, query);
+            const snippet = getSnippet(cleanQuote, match);
             
             quoteResults.push({
                 pageName: page.name,
@@ -651,14 +652,18 @@ async function performGlobalSearch() {
   }
 }
 
-function getSnippet(fullText, query) {
-  const lowerText = fullText.toLowerCase();
-  const index = lowerText.indexOf(query);
-  if (index === -1) return fullText.substring(0, 100); 
-  
-  const start = Math.max(0, index - 30);
-  const end = Math.min(fullText.length, index + query.length + 60);
-  return fullText.substring(start, end).replace(new RegExp(`(${query})`, 'gi'), '<mark style="background:var(--main-gold); color:black;">$1</mark>');
+function escapeHtml(text) {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// مقتطف حول الكلمة المطابقة مع تظليلها
+function getSnippet(fullText, match) {
+  const start = Math.max(0, match.start - 30);
+  const end = Math.min(fullText.length, match.end + 60);
+  return escapeHtml(fullText.substring(start, match.start)) +
+    '<mark style="background:var(--main-gold); color:black;">' +
+    escapeHtml(fullText.substring(match.start, match.end)) + '</mark>' +
+    escapeHtml(fullText.substring(match.end, end));
 }
 
 </script>

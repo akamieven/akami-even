@@ -66,190 +66,53 @@ text-shadow:
 
 }
 
-.lannisterpic::before {
-    content: "";
+/* ===== خلفيات صفحات العوائل ===== */
+.lannisterpic::before,
+.starkpic::before,
+.targaryenpic::before,
+.baratheonpic::before,
+.greyjoypic::before,
+.tyrellpic::before,
+.martellpic::before,
+.arrynpic::before,
+.otherspic::before {
+  content: "";
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100lvh;
-  background-image: url('https://i.postimg.cc/63v56TGK/cc5f5690-feff-4f13-87dc-bc5ced0101e4.jpg'); 
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
-  z-index: -2; 
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  will-change: transform;
-}
-.starkpic::before {
-    content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100lvh;
-  background-image: url('https://i.postimg.cc/HnqjmXLQ/1eb8f323-28a2-49f2-8660-c48d04495496.jpg'); 
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  z-index: -2; 
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  will-change: transform;
-}
-.targaryenpic::before {
-    content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100lvh;
-  background-image: url('https://i.postimg.cc/FKxTpTMX/Picsart-25-12-27-18-52-00-457.jpg'); 
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  z-index: -2; 
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  will-change: transform;
-}
-.baratheonpic::before {
-    content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100lvh;
-  background-image: url('https://i.postimg.cc/Prvckspv/Picsart-25-12-27-19-52-50-369.jpg'); 
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  z-index: -2; 
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  will-change: transform;
-}
-.greyjoypic::before {
-    content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100lvh;
-  background-image: url('https://i.postimg.cc/T1h90fxG/Picsart-25-12-27-19-15-04-973.jpg'); 
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  z-index: -2; 
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  will-change: transform;
-}
-.tyrellpic::before {
-    content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100lvh;
-  background-image: url('https://i.postimg.cc/jdRpPkLs/b7635f8d-8cec-47f7-bda7-9323e71e7eef-(1).jpg'); 
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  z-index: -2; 
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  will-change: transform;
-}
-.martellpic::before {
-    content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100lvh;
-  background-image: url('https://i.postimg.cc/NjTHYKbd/enjon-chakraborty-sunspear.jpg'); 
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  z-index: -2; 
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  will-change: transform;
-}
-.arrynpic::before {
-    content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100lvh;
-  background-image: url('https://i.postimg.cc/Pf4bpLmq/Picsart-25-12-27-19-32-20-162.jpg'); 
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  z-index: -2; 
+  z-index: -2;
   transform: translateZ(0);
   -webkit-transform: translateZ(0);
   will-change: transform;
 }
 
-.otherspic::before {
-    content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100lvh;
-  background-image: url('https://i.postimg.cc/k47GqqVd/Asoiaf-World.jpg'); 
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  z-index: -2; 
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  will-change: transform;
-}
+.lannisterpic::before { background-image: url('https://i.postimg.cc/63v56TGK/cc5f5690-feff-4f13-87dc-bc5ced0101e4.jpg'); }
+.starkpic::before { background-image: url('https://i.postimg.cc/HnqjmXLQ/1eb8f323-28a2-49f2-8660-c48d04495496.jpg'); }
+.targaryenpic::before { background-image: url('https://i.postimg.cc/FKxTpTMX/Picsart-25-12-27-18-52-00-457.jpg'); }
+.baratheonpic::before { background-image: url('https://i.postimg.cc/Prvckspv/Picsart-25-12-27-19-52-50-369.jpg'); }
+.greyjoypic::before { background-image: url('https://i.postimg.cc/T1h90fxG/Picsart-25-12-27-19-15-04-973.jpg'); }
+.tyrellpic::before { background-image: url('https://i.postimg.cc/jdRpPkLs/b7635f8d-8cec-47f7-bda7-9323e71e7eef-(1).jpg'); }
+.martellpic::before { background-image: url('https://i.postimg.cc/NjTHYKbd/enjon-chakraborty-sunspear.jpg'); }
+.arrynpic::before { background-image: url('https://i.postimg.cc/Pf4bpLmq/Picsart-25-12-27-19-32-20-162.jpg'); }
+.otherspic::before { background-image: url('https://i.postimg.cc/k47GqqVd/Asoiaf-World.jpg'); }
 
 @media (max-width: 768px) {
-.martellpic::before  {
-        background-image: url('https://i.postimg.cc/2yB1b2bt/enjon-chakraborty-sunspear-2.jpg');
-  
+  .lannisterpic::before { background-image: url('https://i.postimg.cc/WzT84cSb/IMG-20250503-172936.jpg'); }
+  .starkpic::before { background-image: url('https://i.postimg.cc/ZKfjxRJr/IMG-20250503-192600.jpg'); }
+  .targaryenpic::before { background-image: url('https://i.postimg.cc/G34ZLdtg/IMG-20250505-001714.jpg'); }
+  .baratheonpic::before { background-image: url('https://i.postimg.cc/wx4XQ1BY/Picsart-25-12-27-20-08-55-106.jpg'); }
+  .greyjoypic::before { background-image: url('https://i.postimg.cc/XYKwwp5c/Picsart-25-12-27-19-15-43-935.jpg'); }
+  .tyrellpic::before { background-image: url('https://i.postimg.cc/6qCBq7jc/b7635f8d-8cec-47f7-bda7-9323e71e7eef.jpg'); }
+  .martellpic::before { background-image: url('https://i.postimg.cc/2yB1b2bt/enjon-chakraborty-sunspear-2.jpg'); }
+  .arrynpic::before { background-image: url('https://i.postimg.cc/rwDr1zTk/Picsart-25-12-25-03-23-24-559.jpg'); }
+  .otherspic::before { background-image: url('https://i.postimg.cc/3xf2r3zD/fc4a434d-5357-41bf-b2a6-31187733492d.jpg'); }
 }
-.lannisterpic::before  {
-        background-image: url('https://i.postimg.cc/WzT84cSb/IMG-20250503-172936.jpg');
-  
-}
-.starkpic::before  {
-        background-image: url('https://i.postimg.cc/ZKfjxRJr/IMG-20250503-192600.jpg');
-  
-}
-.targaryenpic::before  {
-        background-image: url('https://i.postimg.cc/G34ZLdtg/IMG-20250505-001714.jpg');
-  
-}
-.baratheonpic::before  {
-        background-image: url('https://i.postimg.cc/wx4XQ1BY/Picsart-25-12-27-20-08-55-106.jpg');
-  
-}
-.greyjoypic::before  {
-        background-image: url('https://i.postimg.cc/XYKwwp5c/Picsart-25-12-27-19-15-43-935.jpg');
-  
-}
-.tyrellpic::before  {
-        background-image: url('https://i.postimg.cc/6qCBq7jc/b7635f8d-8cec-47f7-bda7-9323e71e7eef.jpg');
-  
-}
-.arrynpic::before  {
-        background-image: url('https://i.postimg.cc/rwDr1zTk/Picsart-25-12-25-03-23-24-559.jpg');
-  
-}
-.otherspic::before  {
-        background-image: url('https://i.postimg.cc/3xf2r3zD/fc4a434d-5357-41bf-b2a6-31187733492d.jpg');
-  
-}
-}
+
 .overlay {
   position: fixed;
 top: 0;
@@ -560,3 +423,31 @@ mark {
 
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 10px; }
+
+
+/* ===== عرض المزيد ===== */
+.quote.quote-extra { display: none; }
+body.searching .quote.quote-extra { display: block; }
+body.searching .more-btn { display: none; }
+
+.more-btn {
+  display: block;
+  margin: 10px auto 0;
+  padding: 8px 22px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(192, 192, 192, 0.2);
+  border-radius: 30px;
+  color: var(--accent-color);
+  font-family: 'GameOfThrones', serif;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
+.more-btn:hover {
+  background: rgba(192, 192, 192, 0.2);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 15px rgba(192, 192, 192, 0.2);
+}
