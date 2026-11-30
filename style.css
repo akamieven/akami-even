@@ -289,6 +289,7 @@ h3:hover .sigils3 {
 .quote {
   background-color: rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   margin: 20px auto;
   padding: 30px 25px  25px 25px;
   border-radius: 10px;
@@ -405,8 +406,11 @@ mark {
 }
 
 
-.copy-btn {
-  position: absolute; top: 5px; left: 5px;
+.copy-btn,
+.share-btn {
+  position: absolute;
+  top: 5px;
+  left: 5px;
   background: rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -414,9 +418,16 @@ mark {
   color: #C0C0C0;
   padding: 4px 10px;
   border-radius: 4px;
-  font-size: 12px; cursor:
-  pointer; transition: 0.3s; 
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.3s;
   font-family: 'GameOfThrones';
+}
+.share-btn { left: 80px; }
+.copy-btn:hover,
+.share-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.6);
 }
 
 @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -450,4 +461,39 @@ body.searching .more-btn { display: none; }
   background: rgba(192, 192, 192, 0.2);
   border-color: var(--accent-color);
   box-shadow: 0 0 15px rgba(192, 192, 192, 0.2);
+}
+
+
+/* ===== زر العودة للأعلى ===== */
+.to-top {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1500;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: 0.3s;
+}
+.to-top.visible { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.6); }
+
+/* ===== لمن يفضّلون تقليل الحركة ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

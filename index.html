@@ -6,6 +6,16 @@
   <meta name="description" content="إقتباسات رواية أغنيَّة الجَليد والنَّار باللغة العربية" />
   <meta name="author" content="Akami Even" />
   <title>إقتباسات رواية أغنية الجليد والنار</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://akamieven.github.io/akami-even/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Akami Even" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:title" content="إقتباسات رواية أغنية الجليد والنار" />
+  <meta property="og:description" content="إقتباسات رواية أغنيَّة الجَليد والنَّار باللغة العربية" />
+  <meta property="og:url" content="https://akamieven.github.io/akami-even/" />
+  <meta property="og:image" content="https://i.postimg.cc/zXxMqrfj/549af8a6-21fe-432c-876c-75af246a92b1.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="https://i.postimg.cc/1zw198Pr/Picsart-25-05-01-18-19-21-090.jpg" type="image/png" />
 
@@ -107,27 +117,61 @@ h1 {
 
 p { font-size: 22px; max-width: 700px; margin: 0 auto 40px; line-height: 1.6; opacity: 0.9; }
 
-.main-links { list-style: none; padding: 0; }
-.main-links li { margin: 20px 0; }
-.main-links a { 
-  color: #fff; 
-  text-decoration: none; 
-  font-size: 20px; 
-  transition: 0.4s; 
-  padding: 12px 45px;
-  border-radius: 5px;
-  display: inline-block;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(1px);
-  text-transform: uppercase;
-  letter-spacing: 1px;
+/* --- بطاقات العوائل (زجاج) --- */
+.main-links {
+  list-style: none;
+  padding: 0;
+  margin: 36px auto 0;
+  max-width: 640px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
 }
-
-.main-links a:hover { 
-  background: rgba(255, 255, 255, 0.05); 
-  color: #fff; 
-  transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.05);
+.main-links li { margin: 0; position: relative; }
+.main-links a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 84px;
+  padding: 14px 10px;
+  box-sizing: border-box;
+  color: #fff;
+  text-decoration: none;
+  font-size: 21px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: 0.35s;
+}
+.main-links a small { font-size: 13px; opacity: 0.6; letter-spacing: 1px; }
+.main-links a:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+/* عائلة صفحتها قيد الإعداد: أضف class="soon" على عنصر li (واحذفه عند اكتمالها) */
+.main-links .soon a::after {
+  content: 'قريباً';
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+@media (min-width: 640px) {
+  .main-links { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 639px) {
+  .main-links li:last-child { grid-column: 1 / -1; } /* التاسعة وحدها: تمتد على العرض */
 }
 
 /* --- Search Styles --- */
@@ -143,8 +187,12 @@ p { font-size: 22px; max-width: 700px; margin: 0 auto 40px; line-height: 1.6; op
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: white;
-  padding: 10px 15px;
-  border-radius: 50%;
+  padding: 10px 22px;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: inherit;
+  font-size: 17px;
   cursor: pointer;
   transition: var(--transition);
   display: flex;
@@ -155,7 +203,7 @@ p { font-size: 22px; max-width: 700px; margin: 0 auto 40px; line-height: 1.6; op
 .search-btn:hover {
   background: var(--main-gold);
   color: black;
-  transform: scale(1.1);
+  transform: scale(1.05);
 }
 
 .search-popup-new {
@@ -165,8 +213,9 @@ p { font-size: 22px; max-width: 700px; margin: 0 auto 40px; line-height: 1.6; op
   transform: translateX(-50%) translateY(-20px);
   width: 90%;
   max-width: 600px;
-  background: rgba(0, 0, 0, 0.9); /* خلفية أغمق قليلاً للقراءة الأفضل */
-  backdrop-filter: blur(15px);
+  background: rgba(0, 0, 0, 0.72); /* داكنة بما يكفي لقراءة النتائج */
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
   padding: 15px;
   border-radius: 15px;
   border: 1px solid var(--accent-color);
@@ -354,6 +403,66 @@ p { font-size: 22px; max-width: 700px; margin: 0 auto 40px; line-height: 1.6; op
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* --- لوحة زجاجية عامة --- */
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .main-links a { background: rgba(0, 0, 0, 0.55); }
+}
+.hero { max-width: 640px; margin: 0 auto; padding: 30px 24px 6px; }
+.hero h1 { padding: 0; margin: 0 0 12px; }
+.hero p { margin-bottom: 18px; }
+.hero .inline-controls { margin: 0 0 24px; }
+
+/* --- اقتباس اليوم --- */
+.qotd { max-width: 640px; margin: 36px auto 0; padding: 22px 22px 18px; text-align: right; }
+.qotd-label { font-size: 14px; letter-spacing: 1px; opacity: 0.7; margin-bottom: 10px; }
+.qotd blockquote { margin: 0; font-size: 19px; line-height: 1.9; font-weight: bold; color: #e8e8e8; }
+.qotd-meta { margin-top: 12px; font-size: 14px; opacity: 0.75; }
+.qotd-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.qotd-actions a, .qotd-actions button {
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  text-decoration: none;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: 0.3s;
+}
+.qotd-actions a:hover, .qotd-actions button:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.4); }
+
+/* --- روابط التواصل --- */
+.social { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.social a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+.social a:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); }
+
+/* لمن يفضّلون تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 10px; }
 </style>
@@ -373,43 +482,55 @@ p { font-size: 22px; max-width: 700px; margin: 0 auto 40px; line-height: 1.6; op
 </div>
 
   <div class="content">
-    <h1 class="text" lang="en">Akami Even</h1>
-    <p class="text">إقتباسات رواية أغنيَّة الجليد والنَّار باللغة العربية</p>
+    <div class="hero glass">
+      <h1 class="text" lang="en">Akami Even</h1>
+      <p class="text">إقتباسات رواية أغنيَّة الجليد والنَّار باللغة العربية</p>
 
-    <!-- Search Button -->
-    <div class="inline-controls">
-      <button class="search-btn" onclick="toggleSearch()" title="بحث شامل في كل الصفحات">
-        <span class="material-symbols-outlined">search</span>
-        <span style="margin-right: 8px;">بحث شامل</span>
-      </button>
+      <!-- Search Button -->
+      <div class="inline-controls">
+        <button class="search-btn" onclick="toggleSearch()" title="بحث شامل في كل الصفحات">
+          <span class="material-symbols-outlined">search</span>
+          <span style="margin-right: 8px;">بحث شامل</span>
+        </button>
+      </div>
     </div>
 
-    <!-- Search Popup -->
+    <!-- Search Popup (خارج اللوحة الزجاجية حتى يبقى ثابتاً على الشاشة) -->
     <div id="searchPopup" class="search-popup-new">
       <input type="text" id="globalSearchInput" placeholder="أبحث عن اقتباس أو شخصية..." onkeyup="debouncedSearch()">
       <div id="global-search-results"></div>
     </div>
 
     <ul class="main-links" id="pages-list">
-      <li><a href="stark.html"> ستارك</a></li> 
-      <li><a href="lannister.html"> لانستر</a></li> 
-      <li><a href="targaryen.html">تارجارين</a></li>
-      <li><a href="baratheon.html">باراثيون</a></li>
-       <li><a href="greyjoy.html"> چرايچوي</a></li>
-       <li><a href="martell.html"> مارتل</a></li>
-      <li><a href="tyrell.html"> تايريل</a></li>
-       <li><a href="arryn.html"> آرن</a></li>
-       <li><a href="others.html">شخصيات أخرى</a></li>
+      <li><a href="stark.html"><span>ستارك</span><small lang="en">House Stark</small></a></li>
+      <li><a href="lannister.html"><span>لانستر</span><small lang="en">House Lannister</small></a></li>
+      <li><a href="targaryen.html"><span>تارجارين</span><small lang="en">House Targaryen</small></a></li>
+      <li><a href="baratheon.html"><span>باراثيون</span><small lang="en">House Baratheon</small></a></li>
+      <li><a href="greyjoy.html"><span>چرايچوي</span><small lang="en">House Greyjoy</small></a></li>
+      <li><a href="martell.html"><span>مارتل</span><small lang="en">House Martell</small></a></li>
+      <li><a href="tyrell.html"><span>تايريل</span><small lang="en">House Tyrell</small></a></li>
+      <li class="soon"><a href="arryn.html"><span>آرن</span><small lang="en">House Arryn</small></a></li>
+      <li><a href="others.html"><span>شخصيات أخرى</span><small lang="en">More Characters</small></a></li>
     </ul>
+
+    <!-- اقتباس اليوم: يظهر بعد تحميل الصفحات -->
+    <section class="qotd glass" id="qotd" hidden>
+      <div class="qotd-label">اقتباس اليوم</div>
+      <blockquote id="qotd-text"></blockquote>
+      <div class="qotd-meta" id="qotd-who"></div>
+      <div class="qotd-actions">
+        <a id="qotd-link" href="#">اقرأه في صفحته</a>
+        <button type="button" onclick="anotherQuote()">اقتباس آخر</button>
+      </div>
+    </section>
 
     <hr style="width: 50%; border: 0; border-top: 1px solid rgba(128, 128, 128, 0.8); margin: 40px auto;">
 
-    <div style="display: flex; justify-content: center; gap: 20px;">
-      <a href="https://youtube.com/@akamievenamjade-n817zjqcs?si=spRD5VNnhNCMI54z" target="_blank" style="color: white; text-decoration: none;">يوتيوب</a>
-      <a href="https://www.facebook.com/..." target="_blank" style="color: white; text-decoration: none;">فيسبوك</a>
- <a href="https://pin.it/2PajGE493" target="_blank" style="color: white; text-decoration: none;">بينتريست</a>
-<a href="https://boxd.it/6mPTZ" target="_blank" style="color: white; text-decoration: none;">ليتبروكسد</a>
-
+    <div class="social">
+      <a href="https://youtube.com/@akamievenamjade-n817zjqcs?si=spRD5VNnhNCMI54z" target="_blank" rel="noopener noreferrer">يوتيوب</a>
+      <a href="https://www.facebook.com/..." target="_blank" rel="noopener noreferrer">فيسبوك</a>
+      <a href="https://pin.it/2PajGE493" target="_blank" rel="noopener noreferrer">بينتريست</a>
+      <a href="https://boxd.it/6mPTZ" target="_blank" rel="noopener noreferrer">ليتبروكسد</a>
     </div>
   </div>
 
@@ -475,7 +596,7 @@ document.addEventListener('click', function(event) {
 // --- CROSS-PAGE SEARCH LOGIC WITH CACHING & PRELOAD ---
 
 const pagesToSearch = [
-  { file: 'baratheon.html', name: 'براثيون' },
+  { file: 'baratheon.html', name: 'باراثيون' },
   { file: 'stark.html', name: 'ستارك' },
   { file: 'lannister.html', name: 'لانستر' },
   { file: 'targaryen.html', name: 'تارجارين' },
@@ -483,7 +604,7 @@ const pagesToSearch = [
   { file: 'martell.html', name: 'مارتل' },
   { file: 'tyrell.html', name: 'تايريل' },
   { file: 'arryn.html', name: 'آرن' },
-  { file: 'others.html', name: 'شخصيات أخرى' }
+  { file: 'others.html', name: 'شخصيات أخرى', plain: true }
 ];
 
 const pageCache = {}; 
@@ -556,8 +677,10 @@ async function performGlobalSearch() {
       const quotes = doc.querySelectorAll('.quote');
       
       quotes.forEach(quoteDiv => {
-        const quoteTextRaw = quoteDiv.innerText;
-        const cleanQuote = quoteTextRaw.replace(/\s+/g, ' ').trim();
+        // نستبعد زر «نسخ» حتى لا تُعدّ كلمته جزءاً من الاقتباس
+        const quoteClone = quoteDiv.cloneNode(true);
+        quoteClone.querySelectorAll('.copy-btn').forEach(btn => btn.remove());
+        const cleanQuote = quoteClone.innerText.replace(/\s+/g, ' ').trim();
         const characterName = quoteDiv.parentElement.querySelector('h2')?.innerText || "شخصية غير معروفة";
 
         // 1. فحص تطابق الاسم (للقسم الخاص بالشخصيات)
@@ -571,7 +694,7 @@ async function performGlobalSearch() {
                 const charDeepLink = `${page.file}?q=${encodeURIComponent(characterName.trim())}`;
                 
                 characterResults.push({
-                    pageName: page.name,
+                    pageName: page.plain ? page.name : 'آل ' + page.name,
                     file: charDeepLink,
                     character: characterName,
                     text: "انتقل لصفحة الشخصية"
@@ -591,7 +714,7 @@ async function performGlobalSearch() {
             const snippet = getSnippet(cleanQuote, match);
             
             quoteResults.push({
-                pageName: page.name,
+                pageName: page.plain ? page.name : 'آل ' + page.name,
                 file: quoteDeepLink,
                 character: characterName,
                 text: snippet
@@ -622,7 +745,7 @@ async function performGlobalSearch() {
           div.className = 'search-result-item';
           div.innerHTML = `
             <a href="${res.file}">
-              <span class="source-badge">آل ${res.pageName}</span>
+              <span class="source-badge">${res.pageName}</span>
               <h3>${res.character}</h3>
             </a>
           `;
@@ -641,7 +764,7 @@ async function performGlobalSearch() {
           div.className = 'search-result-item';
           div.innerHTML = `
             <a href="${res.file}">
-              <span class="source-badge">آل ${res.pageName}</span>
+              <span class="source-badge">${res.pageName}</span>
               <h3>${res.character}</h3>
               <p>...${res.text}...</p>
             </a>
@@ -665,6 +788,65 @@ function getSnippet(fullText, match) {
     escapeHtml(fullText.substring(match.start, match.end)) + '</mark>' +
     escapeHtml(fullText.substring(match.end, end));
 }
+
+
+// --- اقتباس اليوم ---
+const QOTD_PAGES = ['stark.html', 'lannister.html', 'targaryen.html', 'others.html']; // صفحات يُختار منها
+const QOTD_MAX_LENGTH = 420; // اقتباسات قصيرة فقط
+
+let qotdPool = [];
+let qotdIndex = 0;
+
+async function loadQuoteOfTheDay() {
+  const pages = await Promise.all(QOTD_PAGES.map(file =>
+    fetch(file).then(r => r.ok ? r.text() : '').catch(() => '')
+  ));
+
+  pages.forEach((html, i) => {
+    if (!html) return;
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('.character').forEach(char => {
+      const heading = char.querySelector('h2');
+      const who = heading ? heading.textContent.trim() : '';
+      char.querySelectorAll('.quote').forEach(quote => {
+        const cite = quote.querySelector('cite');
+        const source = cite ? cite.textContent.replace(/^[\s-–]+|[\s-–]+$/g, '') : '';
+        const clone = quote.cloneNode(true);
+        clone.querySelectorAll('cite, button').forEach(el => el.remove());
+        const text = clone.textContent.replace(/\s+/g, ' ').trim();
+        if (text.length >= 40 && text.length <= QOTD_MAX_LENGTH) {
+          qotdPool.push({ text, who, source, file: QOTD_PAGES[i] });
+        }
+      });
+    });
+  });
+
+  if (qotdPool.length === 0) return;
+
+  // اقتباس ثابت طوال اليوم ويتغيّر في اليوم التالي
+  const now = new Date();
+  const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  qotdIndex = dayNumber % qotdPool.length;
+  showQuote();
+  document.getElementById('qotd').hidden = false;
+}
+
+function showQuote() {
+  const q = qotdPool[qotdIndex];
+  document.getElementById('qotd-text').textContent = q.text;
+  document.getElementById('qotd-who').textContent = [q.who, q.source].filter(Boolean).join(' · ');
+  document.getElementById('qotd-link').href = q.file + '?q=' + encodeURIComponent(q.text.slice(0, 30).trim());
+}
+
+function anotherQuote() {
+  if (qotdPool.length < 2) return;
+  let next;
+  do { next = Math.floor(Math.random() * qotdPool.length); } while (next === qotdIndex);
+  qotdIndex = next;
+  showQuote();
+}
+
+window.addEventListener('load', () => setTimeout(loadQuoteOfTheDay, 300));
 
 </script>
 

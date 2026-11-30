@@ -158,8 +158,8 @@ function filterQuotes() {
       const originalHTML = quote.dataset.originalText;
       const tempDiv = document.createElement('div');
       tempDiv.innerHTML = originalHTML;
-      const copyBtn = tempDiv.querySelector('.copy-btn');
-      if (copyBtn) copyBtn.remove(); // كلمة «نسخ» على الزر ليست من الاقتباس
+      // كلمتا «نسخ» و«مشاركة» على الأزرار ليستا من الاقتباس
+      tempDiv.querySelectorAll('.copy-btn, .share-btn').forEach(btn => btn.remove());
       const plainText = normalizeArabic(tempDiv.innerText);
 
       if (filter === '') {
@@ -187,8 +187,14 @@ function filterQuotes() {
 // تمييز الكلمة داخل النص فقط (دون المساس بوسوم HTML)
 function highlightText(element, filter) {
   const parts = element.dataset.originalText.split(/(<[^>]*>)/);
+  let insideButton = false;
   element.innerHTML = parts.map(part => {
-    if (part.startsWith('<')) return part; // وسم HTML نتركه كما هو
+    if (part.startsWith('<')) { // وسم HTML نتركه كما هو
+      if (/^<button\b/i.test(part)) insideButton = true;
+      else if (/^<\/button/i.test(part)) insideButton = false;
+      return part;
+    }
+    if (insideButton) return part; // نص الأزرار لا يُظلَّل
     let result = '';
     let last = 0;
     findAllInText(part, filter).forEach(({ start, end }) => {
@@ -210,9 +216,8 @@ function copyToClipboard(button) {
   const tempDiv = document.createElement('div');
   tempDiv.innerHTML = quoteDiv.dataset.originalText || quoteDiv.innerHTML;
 
-  // إزالة زر النسخ من النص المنسوخ
-  const btnInTemp = tempDiv.querySelector('.copy-btn');
-  if (btnInTemp) btnInTemp.remove();
+  // إزالة الأزرار من النص المنسوخ
+  tempDiv.querySelectorAll('.copy-btn, .share-btn').forEach(btn => btn.remove());
 
   const textToCopy = tempDiv.innerText.trim();
 
@@ -221,6 +226,82 @@ function copyToClipboard(button) {
     button.textContent = 'تم النسخ';
     setTimeout(() => button.textContent = originalText, 1500);
   });
+}
+
+
+/* ==========================================================================
+   4-ب) مشاركة الاقتباس برابط يفتحه مظلَّلاً
+   ========================================================================== */
+
+// نص الاقتباس وحده (بلا أزرار ولا مصدر)
+function getQuoteText(quote) {
+  const temp = document.createElement('div');
+  temp.innerHTML = quote.dataset.originalText || quote.innerHTML;
+  temp.querySelectorAll('.copy-btn, .share-btn, cite').forEach(el => el.remove());
+  return temp.textContent.replace(/\s+/g, ' ').trim();
+}
+
+// يضيف زر «مشاركة» لكل اقتباس (يعمل في كل الصفحات دون تعديل HTML)
+function addShareButtons() {
+  document.querySelectorAll('.quote').forEach(quote => {
+    if (quote.querySelector('.share-btn')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'share-btn';
+    btn.textContent = 'مشاركة';
+    btn.setAttribute('onclick', 'shareQuote(this)'); // يبقى يعمل بعد إعادة بناء الاقتباس عند البحث
+    quote.appendChild(btn);
+  });
+}
+
+function shareQuote(button) {
+  const quote = button.closest('.quote');
+  const char = quote.closest('.character');
+  const heading = char ? char.querySelector('h2') : null;
+  const who = heading ? heading.textContent.trim() : '';
+
+  const text = getQuoteText(quote);
+  // الرابط يحمل بداية الاقتباس ليُفتح ويُظلَّل تلقائياً
+  const url = window.location.href.split('#')[0].split('?')[0] +
+              '?q=' + encodeURIComponent(text.slice(0, 30).trim());
+  const excerpt = text.length > 140 ? text.slice(0, 140).trim() + '…' : text;
+  const message = excerpt + (who ? '\n— ' + who : '');
+
+  if (navigator.share) {
+    navigator.share({ title: document.title, text: message, url: url }).catch(() => {});
+    return;
+  }
+
+  navigator.clipboard.writeText(url).then(() => {
+    const original = button.textContent;
+    button.textContent = 'تم نسخ الرابط';
+    setTimeout(() => button.textContent = original, 1500);
+  });
+}
+
+
+/* ==========================================================================
+   4-ج) زر العودة للأعلى
+   ========================================================================== */
+
+function setupBackToTop() {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'to-top';
+  btn.setAttribute('aria-label', 'العودة للأعلى');
+  btn.textContent = '↑';
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.appendChild(btn);
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      btn.classList.toggle('visible', window.scrollY > 600);
+      ticking = false;
+    });
+  }, { passive: true });
 }
 
 
@@ -235,7 +316,7 @@ function highlightTextRecursive(element, text) {
       const child = element.childNodes[i];
 
       // تجاهل السكربت والستايل والصور
-      if (['SCRIPT', 'STYLE', 'TEXTAREA', 'IMG', 'SVG'].includes(child.nodeName)) continue;
+      if (['SCRIPT', 'STYLE', 'TEXTAREA', 'IMG', 'SVG', 'BUTTON'].includes(child.nodeName)) continue;
 
       // إذا وُجدت نتيجة نتوقف
       if (highlightTextRecursive(child, text)) return true;
@@ -288,7 +369,9 @@ function removeMyHighlight(btn) {
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', function () {
+  addShareButtons();
   collapseCharacters();
+  setupBackToTop();
 
   // الكلمة القادمة من البحث الشامل
   const query = new URLSearchParams(window.location.search).get('q');
