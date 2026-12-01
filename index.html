@@ -71,8 +71,7 @@ body::before {
   left: 0;
   width: 100%;
   height: 100lvh;
-  background-image:
-  url('https://i.postimg.cc/zXxMqrfj/549af8a6-21fe-432c-876c-75af246a92b1.jpg');
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://i.postimg.cc/zXxMqrfj/549af8a6-21fe-432c-876c-75af246a92b1.jpg');
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -83,22 +82,11 @@ body::before {
 }
 @media (max-width: 768px) {
   body::before {
-    background-image: url('https://i.postimg.cc/WbHktP1p/IMG-20250503-181856.jpg')
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://i.postimg.cc/WbHktP1p/IMG-20250503-181856.jpg');
   }
 }
-.overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100lvh;
-  background-color: rgba(0, 0, 0, 0.6);
-  z-index: -1;
-  pointer-events: none;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  will-change: transform;
-}
+/* الطبقة الداكنة صارت جزءاً من الخلفية نفسها (انظر ::before أعلاه) لتخفيف الرسم أثناء التمرير */
+.overlay { display: none; }
 
 .content {
   position: relative;
@@ -367,13 +355,18 @@ p { font-size: 22px; max-width: 700px; margin: 0 auto 40px; line-height: 1.6; op
   -webkit-backdrop-filter: blur(25px);
   border-left: 1px solid rgba(255, 255, 255, 0.1);
   transform: translateX(105%);
-  transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+  visibility: hidden; /* مغلقة = لا تُرسم ولا تُمَوَّه، فيخف التمرير */
+  transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1), visibility 0s linear 0.5s;
   z-index: 2100;
   padding-top: 80px;
   overflow-y: auto;
 }
 
-.sidebar.visible { transform: translateX(0); }
+.sidebar.visible {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1), visibility 0s linear 0s;
+}
 
 .close-btn {
   position: absolute;
@@ -435,8 +428,6 @@ p { font-size: 22px; max-width: 700px; margin: 0 auto 40px; line-height: 1.6; op
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   cursor: pointer;
   transition: 0.3s;
 }
@@ -452,8 +443,6 @@ p { font-size: 22px; max-width: 700px; margin: 0 auto 40px; line-height: 1.6; op
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   transition: 0.3s;
 }
 .social a:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); }
