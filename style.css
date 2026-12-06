@@ -222,7 +222,7 @@ text-shadow:
 
 .dropdown-content a:hover { color: var(--accent-color); background: rgba(255,255,255,0.05); }
 
-.family.open .dropdown-content { max-height: 600px; }
+.family.open .dropdown-content { max-height: 2000px; } /* يتّسع لأي عدد من الشخصيات */
 .family.open .sword-icon { transform: rotate(180deg); fill: var(--accent-color); }
 
 /* المحتوى */
@@ -483,3 +483,6 @@ body.searching .more-btn { display: none; }
     scroll-behavior: auto !important;
   }
 }
+
+/* رسالة التحميل قبل ظهور الاقتباسات */
+.loading-note { opacity: 0.6; min-height: 60vh; }

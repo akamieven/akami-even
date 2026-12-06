@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>فحص ملفات الاقتباسات</title>
+  <style>
+    body { margin: 0; padding: 20px; background: #111; color: #eee; font-family: system-ui, sans-serif; line-height: 1.8; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .note { opacity: 0.7; font-size: 14px; margin-bottom: 20px; }
+    .family { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; }
+    .family h2 { font-size: 17px; margin: 0; display: flex; justify-content: space-between; gap: 10px; }
+    .ok { color: #7ddc8a; } .warn { color: #ffd166; } .error { color: #ff6b6b; }
+    ul { margin: 8px 0 0; padding: 0 20px; font-size: 14px; }
+    .meta { font-size: 13px; opacity: 0.65; }
+    textarea { width: 100%; box-sizing: border-box; min-height: 160px; background: #1b1b1b; color: #eee; border: 1px solid #444; border-radius: 10px; padding: 10px; font-size: 15px; font-family: inherit; }
+    .box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 14px 16px; margin-top: 24px; }
+    .preview { margin-top: 10px; font-size: 15px; }
+    .preview .q { border-right: 3px solid #666; padding: 4px 10px; margin: 8px 0; }
+    .preview .src { opacity: 0.6; font-size: 13px; }
+    a { color: #9cc9ff; }
+  </style>
+</head>
+<body>
+  <h1>فحص ملفات الاقتباسات</h1>
+  <div class="note">تفتح هذه الصفحة كل ملفات مجلد data وتخبرك إن كان فيها خطأ، مع رقم السطر. <a href="index.html">العودة للموقع</a></div>
+  <div id="report">جاري الفحص…</div>
+
+  <div class="box">
+    <h2 style="font-size:17px;margin:0 0 8px">جرّب قبل الإضافة</h2>
+    <div class="note">الصق هنا ما تريد إضافته (شخصية أو اقتباسات) لترى كيف سيُقرأ، ثم انسخه إلى الملف.</div>
+    <textarea id="draft" placeholder="## اسم الشخصية | المعرّف | رابط الصورة&#10;&#10;نص الاقتباس في سطر واحد&#10;- اسم الرواية"></textarea>
+    <div class="preview" id="preview"></div>
+  </div>
+
+  <script src="family-data.js?v=20261206"></script>
+  <script>
+    const ICON = { error: '✖', warn: '⚠' };
+
+    function problemsHtml(problems) {
+      return '<ul>' + problems.map(p =>
+        `<li class="${p.level}">${ICON[p.level]} السطر ${p.line}: ${escHtml(p.message)}</li>`).join('') + '</ul>';
+    }
+
+    async function runCheck() {
+      const report = document.getElementById('report');
+      let families = [];
+      try {
+        // قائمة العوائل تؤخذ من القائمة الجانبية، فتُفحص أي عائلة جديدة تلقائياً
+        const side = await (await fetch('sidebar.html', { cache: 'no-cache' })).text();
+        const doc = new DOMParser().parseFromString(side, 'text/html');
+        families = [...doc.querySelectorAll('[data-family]')].map(el => ({
+          key: el.dataset.family,
+          label: el.closest('.family')?.querySelector('.dropbtn span')?.textContent.trim() || el.dataset.family
+        }));
+      } catch (e) {
+        report.innerHTML = '<div class="error">تعذّر قراءة sidebar.html</div>';
+        return;
+      }
+
+      let html = '', totalErrors = 0, totalWarns = 0;
+      for (const fam of families) {
+        try {
+          const data = await loadFamily(fam.key);
+          const errors = data.problems.filter(p => p.level === 'error');
+          const warns = data.problems.filter(p => p.level === 'warn');
+          totalErrors += errors.length; totalWarns += warns.length;
+          const quotes = data.characters.reduce((n, c) => n + c.quotes.length, 0);
+          const status = errors.length ? `<span class="error">${errors.length} خطأ</span>`
+                       : warns.length ? `<span class="warn">${warns.length} ملاحظة</span>`
+                       : '<span class="ok">✔ سليم</span>';
+          html += `<div class="family"><h2><span>${escHtml(fam.label)} <span class="meta">(data/${fam.key}.txt)</span></span>${status}</h2>
+                   <div class="meta">${data.characters.length} شخصية · ${quotes} اقتباس</div>` +
+                  (data.problems.length ? problemsHtml(data.problems) : '') + '</div>';
+        } catch (e) {
+          totalErrors++;
+          html += `<div class="family"><h2><span>${escHtml(fam.label)}</span><span class="error">✖ الملف مفقود</span></h2>
+                   <div class="meta">لم أجد data/${fam.key}.txt</div></div>`;
+        }
+      }
+      const summary = totalErrors ? `<p class="error">يوجد ${totalErrors} خطأ يجب إصلاحه.</p>`
+                    : totalWarns ? `<p class="warn">لا أخطاء، ولكن ${totalWarns} ملاحظة للمراجعة.</p>`
+                    : '<p class="ok">كل الملفات سليمة ✔</p>';
+      report.innerHTML = summary + html;
+    }
+
+    function previewDraft() {
+      const data = parseFamilyText(document.getElementById('draft').value);
+      let html = '';
+      if (data.problems.length) html += problemsHtml(data.problems);
+      data.characters.forEach(c => {
+        html += `<div><strong>${escHtml(c.name)}</strong> <span class="meta">(المعرّف: ${escHtml(c.id)})</span></div>`;
+        c.quotes.forEach(q => {
+          html += `<div class="q">${escHtml(q.text)}<div class="src">${q.source ? '-' + escHtml(q.source) + '-' : '(بلا مصدر)'}</div></div>`;
+        });
+      });
+      document.getElementById('preview').innerHTML = html || '<span class="meta">لا شيء بعد…</span>';
+    }
+    document.getElementById('draft').addEventListener('input', previewDraft);
+    previewDraft();
+    runCheck();
+  </script>
+</body>
+</html>

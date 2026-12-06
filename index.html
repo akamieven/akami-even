@@ -389,7 +389,7 @@ p { font-size: 22px; max-width: 700px; margin: 0 auto 40px; line-height: 1.6; op
 .dropdown-content { max-height: 0; overflow: hidden; background-color: rgba(0, 0, 0, 0.2); transition: max-height 0.4s ease-out; }
 .dropdown-content a { color: #bbb; padding: 12px 40px; text-decoration: none; display: block; font-size: 16px; transition: 0.3s; position: relative; }
 .dropdown-content a:hover { color: #fff; background: rgba(255,255,255,0.05); padding-right: 50px; }
-.family.open .dropdown-content { max-height: 600px; }
+.family.open .dropdown-content { max-height: 2000px; } /* يتّسع لأي عدد من الشخصيات */
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(30px); }
@@ -523,10 +523,11 @@ p { font-size: 22px; max-width: 700px; margin: 0 auto 40px; line-height: 1.6; op
     </div>
   </div>
 
-<script src="arabic-text.js"></script>
+<script src="arabic-text.js?v=20261206"></script>
+<script src="family-data.js?v=20261206"></script>
 <script>
 // --- Sidebar Loading Logic ---
-fetch('sidebar.html')
+fetch('sidebar.html?v=20261206')
   .then(response => response.text())
   .then(data => {
     document.getElementById('sidebar-container').innerHTML = data;
@@ -546,16 +547,8 @@ fetch('sidebar.html')
        });
     }
 
-    document.querySelectorAll('.dropbtn').forEach(button => {
-      button.addEventListener('click', function (e) {
-        e.stopPropagation();
-        const family = this.parentElement;
-        document.querySelectorAll('.family').forEach(f => {
-          if (f !== family) f.classList.remove('open');
-        });
-        family.classList.toggle('open');
-      });
-    });
+    // فتح وإغلاق قوائم العوائل (وملء روابط الشخصيات من ملفات البيانات)
+    setupSidebarDropdowns();
   })
   .catch(error => console.error('Error loading sidebar:', error));
 
@@ -596,23 +589,9 @@ const pagesToSearch = [
   { file: 'others.html', name: 'شخصيات أخرى', plain: true }
 ];
 
-const pageCache = {}; 
-
+// تحميل ملفات الاقتباسات مسبقاً ليكون البحث فورياً
 function preloadPages() {
-  pagesToSearch.forEach(page => {
-    if (!pageCache[page.file]) {
-      pageCache[page.file] = fetch(page.file)
-        .then(response => {
-          if (!response.ok) throw new Error('Network response was not ok');
-          return response.text();
-        })
-        .catch(error => {
-          console.error(`Failed to preload ${page.file}:`, error);
-          delete pageCache[page.file]; 
-          return null;
-        });
-    }
-  });
+  pagesToSearch.forEach(page => loadFamily(page.file).catch(() => {}));
 }
 
 function toggleSearch() {
@@ -658,57 +637,41 @@ async function performGlobalSearch() {
 
   const searchPromises = pagesToSearch.map(async (page) => {
     try {
-      const text = await pageCache[page.file];
-      if (!text) return;
-      
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(text, 'text/html');
-      const quotes = doc.querySelectorAll('.quote');
-      
-      quotes.forEach(quoteDiv => {
-        // نستبعد زر «نسخ» حتى لا تُعدّ كلمته جزءاً من الاقتباس
-        const quoteClone = quoteDiv.cloneNode(true);
-        quoteClone.querySelectorAll('.copy-btn').forEach(btn => btn.remove());
-        const cleanQuote = quoteClone.innerText.replace(/\s+/g, ' ').trim();
-        const characterName = quoteDiv.parentElement.querySelector('h2')?.innerText || "شخصية غير معروفة";
+      const data = await loadFamily(page.file);
+      const pageLabel = page.plain ? page.name : 'آل ' + page.name;
 
+      data.characters.forEach(character => {
         // 1. فحص تطابق الاسم (للقسم الخاص بالشخصيات)
-        if (normalizeArabic(characterName).includes(query)) {
-            // نستخدم مفتاح فريد يجمع اسم الصفحة واسم الشخصية لمنع التكرار
-            const uniqueKey = `${page.name}-${characterName}`;
-            if (!seenCharacters.has(uniqueKey)) {
-                seenCharacters.add(uniqueKey);
-                
-                // رابط الشخصية يذهب للاسم
-                const charDeepLink = `${page.file}?q=${encodeURIComponent(characterName.trim())}`;
-                
-                characterResults.push({
-                    pageName: page.plain ? page.name : 'آل ' + page.name,
-                    file: charDeepLink,
-                    character: characterName,
-                    text: "انتقل لصفحة الشخصية"
-                });
-            }
+        if (normalizeArabic(character.name).includes(query)) {
+          const uniqueKey = `${page.name}-${character.name}`;
+          if (!seenCharacters.has(uniqueKey)) {
+            seenCharacters.add(uniqueKey);
+            characterResults.push({
+              pageName: pageLabel,
+              file: `${page.file}?q=${encodeURIComponent(character.name)}`,
+              character: character.name,
+              text: "انتقل لصفحة الشخصية"
+            });
+          }
         }
 
         // 2. فحص تطابق الاقتباس (للقسم الخاص بالاقتباسات)
-        const match = findAllInText(cleanQuote, query)[0]; // يتجاهل التشكيل
-        if (match) {
-            // منطق المقتطف السياقي
-            const start = Math.max(0, match.start - 15);
-            const end = Math.min(cleanQuote.length, match.end + 15);
-            const targetText = cleanQuote.substring(start, end).trim();
-            
-            const quoteDeepLink = `${page.file}?q=${encodeURIComponent(targetText)}`;
-            const snippet = getSnippet(cleanQuote, match);
-            
-            quoteResults.push({
-                pageName: page.plain ? page.name : 'آل ' + page.name,
-                file: quoteDeepLink,
-                character: characterName,
-                text: snippet
-            });
-        }
+        character.quotes.forEach(quote => {
+          const match = findAllInText(quote.text, query)[0]; // يتجاهل التشكيل
+          if (!match) return;
+
+          // منطق المقتطف السياقي
+          const start = Math.max(0, match.start - 15);
+          const end = Math.min(quote.text.length, match.end + 15);
+          const targetText = quote.text.substring(start, end).trim();
+
+          quoteResults.push({
+            pageName: pageLabel,
+            file: `${page.file}?q=${encodeURIComponent(targetText)}`,
+            character: character.name,
+            text: getSnippet(quote.text, match)
+          });
+        });
       });
     } catch (e) {
       console.warn(`Error searching in ${page.file}`, e);
@@ -787,24 +750,14 @@ let qotdPool = [];
 let qotdIndex = 0;
 
 async function loadQuoteOfTheDay() {
-  const pages = await Promise.all(QOTD_PAGES.map(file =>
-    fetch(file).then(r => r.ok ? r.text() : '').catch(() => '')
-  ));
+  const families = await Promise.all(QOTD_PAGES.map(file => loadFamily(file).catch(() => null)));
 
-  pages.forEach((html, i) => {
-    if (!html) return;
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    doc.querySelectorAll('.character').forEach(char => {
-      const heading = char.querySelector('h2');
-      const who = heading ? heading.textContent.trim() : '';
-      char.querySelectorAll('.quote').forEach(quote => {
-        const cite = quote.querySelector('cite');
-        const source = cite ? cite.textContent.replace(/^[\s-–]+|[\s-–]+$/g, '') : '';
-        const clone = quote.cloneNode(true);
-        clone.querySelectorAll('cite, button').forEach(el => el.remove());
-        const text = clone.textContent.replace(/\s+/g, ' ').trim();
-        if (text.length >= 40 && text.length <= QOTD_MAX_LENGTH) {
-          qotdPool.push({ text, who, source, file: QOTD_PAGES[i] });
+  families.forEach((data, i) => {
+    if (!data) return;
+    data.characters.forEach(character => {
+      character.quotes.forEach(quote => {
+        if (quote.text.length >= 40 && quote.text.length <= QOTD_MAX_LENGTH) {
+          qotdPool.push({ text: quote.text, who: character.name, source: quote.source, file: QOTD_PAGES[i] });
         }
       });
     });

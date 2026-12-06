@@ -1,21 +1,29 @@
 /* ==========================================================================
    script.js — الكود المشترك لجميع صفحات العوائل
    (ستارك، لانستر، تارجارين، باراثيون، چرايچوي، مارتل، تايريل، آرن، أخرى)
-   تُضاف الصفحة بسطرين في آخرها (الترتيب مهم):
+   تُضاف الصفحة بثلاثة أسطر في آخرها (الترتيب مهم):
        <script src="arabic-text.js"></script>
+       <script src="family-data.js"></script>
        <script src="script.js"></script>
+
+   الاقتباسات نفسها في ملفات مجلد data (مثل data/stark.txt)
    ========================================================================== */
 
 /* ---------- الإعدادات (يمكنك تغيير الرقمين) ---------- */
 const INITIAL_VISIBLE = 3; // عدد الاقتباسات الظاهرة أولاً لكل شخصية
 const STEP = 3;            // عدد الاقتباسات التي تظهر مع كل ضغطة على «عرض المزيد»
 
+// نبدأ تحميل ملف اقتباسات هذه الصفحة فوراً ليكون جاهزاً عند اكتمال الصفحة
+const pageContainer = document.querySelector('[data-family]');
+const pageDataPromise = pageContainer ? loadFamily(pageContainer.dataset.family) : null;
+if (pageDataPromise) pageDataPromise.catch(() => {}); // الخطأ يُعالج لاحقاً عند العرض
+
 
 /* ==========================================================================
    1) القائمة الجانبية
    ========================================================================== */
 
-fetch('sidebar.html')
+fetch('sidebar.html?v=20261206')
   .then(response => response.text())
   .then(data => {
     document.getElementById('sidebar-container').innerHTML = data;
@@ -38,17 +46,8 @@ fetch('sidebar.html')
       });
     }
 
-    // فتح وإغلاق قوائم العوائل
-    document.querySelectorAll('.dropbtn').forEach(button => {
-      button.addEventListener('click', function (e) {
-        e.stopPropagation();
-        const family = this.parentElement;
-        document.querySelectorAll('.family').forEach(f => {
-          if (f !== family) f.classList.remove('open');
-        });
-        family.classList.toggle('open');
-      });
-    });
+    // فتح وإغلاق قوائم العوائل (وملء روابط الشخصيات من ملفات البيانات)
+    setupSidebarDropdowns();
   })
   .catch(error => console.error('Error loading sidebar:', error));
 
@@ -368,7 +367,8 @@ function removeMyHighlight(btn) {
    6) التشغيل عند اكتمال تحميل الصفحة
    ========================================================================== */
 
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', async function () {
+  await renderFamilyPage(pageDataPromise); // نعرض الاقتباسات من ملف البيانات أولاً
   addShareButtons();
   collapseCharacters();
   setupBackToTop();
